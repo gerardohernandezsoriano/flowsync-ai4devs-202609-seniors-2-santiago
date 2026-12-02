@@ -26,7 +26,12 @@ export function TaskProgress({ done, total }: TaskProgressProps) {
             : `${done} de ${total} hechas · ${percent} %`}
         </span>
       </div>
-      <Progress value={percent} aria-labelledby="task-progress-label" />
+      {/* Azul literal a petición expresa, fuera de los tokens de index.css. */}
+      <Progress
+        value={percent}
+        aria-labelledby="task-progress-label"
+        className="bg-[#2563eb]/20 [&>[data-slot=progress-indicator]]:bg-[#2563eb]"
+      />
     </section>
   )
 }
